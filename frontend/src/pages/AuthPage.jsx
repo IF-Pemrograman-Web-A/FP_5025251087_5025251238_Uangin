@@ -142,10 +142,10 @@ export default function AuthPage() {
                             id="password"
                             type="password"
                             required
-                            minLength={mode === 'register' ? 6 : undefined}
+                            minLength={mode === 'register' ? 8 : undefined}
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            placeholder={mode === 'register' ? 'Minimal 6 karakter' : '••••••••'}
+                            placeholder={mode === 'register' ? 'Minimal 8 karakter' : '••••••••'}
                             className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                         />
                         {fieldErrors.password && (
