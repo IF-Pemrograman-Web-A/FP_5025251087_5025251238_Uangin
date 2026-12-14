@@ -8,10 +8,10 @@ Urutan kerja ini disusun dengan **2 titik sinkronisasi (*Sync Point*)** agar **Z
 * [x] Susun struktur folder (`docs/`, `api/`, `frontend/`, `database/`, `uploads/.gitkeep`)
 * [x] Finalisasi dokumen spesifikasi di `docs/`: `01_requirements.md`, `02_usecases.md`, dan `03_design.md`
 * [x] Inisialisasi project React (Vite) + Tailwind CSS di `frontend/`
-* [ ] Siapkan `.env` lokal masing-masing, lalu jalankan `database/schema.sql` di MySQL lokal (4 tabel: `users`, `wallets`, `categories`, `transactions`)
-* [ ] Buat `database/seed.sql` berisi 1 akun demo, beberapa dompet, kategori, dan transaksi contoh untuk testing awal
-* [ ] Buat `api/db.php` (parser `.env`, koneksi PDO, header CORS, handler `OPTIONS` preflight, dan helper `jsonResponse()`
-* [ ] Buat `frontend/src/services/api.js` (wrapper `fetch` dengan `credentials: 'include'` dan base URL dari `.env`)
+* [x] Siapkan `.env` lokal masing-masing, lalu jalankan `database/schema.sql` di MySQL lokal (4 tabel: `users`, `wallets`, `categories`, `transactions`)
+* [x] Buat `database/seed.sql` berisi 1 akun demo, beberapa dompet, kategori, dan transaksi contoh untuk testing awal
+* [x] Buat `api/db.php` (parser `.env`, koneksi PDO, header CORS, handler `OPTIONS` preflight, dan helper `jsonResponse()`)
+* [x] Buat `frontend/src/services/api.js` (wrapper `fetch` dengan `credentials: 'include'` dan base URL dari `.env`)
 
 ## Fase 2: Auth & Awal Transaksi (Paralel)
 
