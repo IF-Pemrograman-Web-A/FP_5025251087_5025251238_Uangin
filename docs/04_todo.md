@@ -19,9 +19,9 @@ Zaza memprioritaskan Auth terlebih dahulu karena semua endpoint lain bergantung 
 
 ### Zaza
 
-* [ ] Buat `api/auth.php` (mulai session dan helper `requireAuth()` yang mengembalikan `401` jika belum login)
-* [ ] Buat `api/register.php`, `api/login.php`, `api/logout.php`, dan `api/me.php`
-* [ ] Buat `src/context/AuthContext.jsx` (state global sesi user via `me.php`), `src/App.jsx` (routing & proteksi route), `src/components/Layout.jsx` (navbar/sidebar responsif), dan `src/pages/AuthPage.jsx`
+* [x] Buat `api/auth.php` (mulai session dan helper `requireAuth()` yang mengembalikan `401` jika belum login)
+* [x] Buat `api/register.php`, `api/login.php`, `api/logout.php`, dan `api/me.php`
+* [x] Buat `src/context/AuthContext.jsx` (state global sesi user via `me.php`), `src/App.jsx` (routing & proteksi route), `src/components/Layout.jsx` (navbar/sidebar responsif), dan `src/pages/AuthPage.jsx`
 
 ### Taqim
 
@@ -33,7 +33,7 @@ Zaza memprioritaskan Auth terlebih dahulu karena semua endpoint lain bergantung 
 
 ### Zaza
 
-* [ ] Buat komponen bersama `src/components/ConfirmModal.jsx` (support keyboard `Esc`/`Enter`) dan `src/components/Toast.jsx`, lalu push ke `dev` agar langsung bisa dipakai di semua halaman
+* [ ] Buat komponen bersama `src/components/ConfirmModal.jsx` (support keyboard `Esc`/`Enter`) dan `src/components/Toast.jsx`
 * [ ] Buat `api/wallets.php` (`GET`, `POST`, `PUT`, `DELETE` — hanya data milik `user_id` login)
 * [ ] Buat `src/pages/WalletsPage.jsx` (daftar dompet, kartu total saldo, form tambah/edit, hapus dengan `ConfirmModal`)
 * [ ] Buat `api/categories.php` (`GET`, `POST`, `PUT`, `DELETE` — balas `409` jika kategori masih dipakai transaksi)

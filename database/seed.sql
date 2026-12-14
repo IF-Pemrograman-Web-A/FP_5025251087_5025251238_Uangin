@@ -8,7 +8,7 @@ TRUNCATE TABLE users;
 SET FOREIGN_KEY_CHECKS = 1;
 
 INSERT INTO users (id, name, email, password_hash) VALUES
-  (1, 'Test', 'test@test.com', '$2y$10$88PYhmNWyZ0rUUg2F91cJu1MWzakKwknOnw9Q/l9nan/8n6OBFYjK');
+  (1, 'Test', 'test@test.com', '$2y$10$4iRXqPCZkoHzDwycU7Mhzedvej.TIjMV6RILsEc5wzKT4SSPs3P7u');
 
 INSERT INTO wallets (id, user_id, name, type, balance, color) VALUES
   (1, 1, 'Cash', 'tunai', 1000000.00, '#FF5733'),
