@@ -78,7 +78,7 @@ function handleGet(PDO $pdo, int $userId, bool $hasId, ?int $id): void
         }
     }
     if($start!== '' && $end !== '' && $start> $end) {
-        jsonResponse(false, 'Tanggal awal tidak boleh lebih besar rdari tanbbal akhir', null, 422);
+        jsonResponse(false, 'Tanggal awal tidak boleh lebih besar dari tanggal akhir', null, 422);
     }
     if($start !== ''){
         $where[] = 't.transaction_date >= :start_date';
