@@ -42,7 +42,7 @@ Zaza memprioritaskan Auth terlebih dahulu karena semua endpoint lain bergantung 
 ### Taqim
 
 * [x] Pasang `requireAuth()` di `api/transactions.php` dan pastikan semua query terisolasi per `user_id`
-* [] Lengkapi `api/transactions.php` untuk edit (`POST ?id=...` + `_method=PUT`, penyesuaian selisih saldo, ganti/hapus struk) dan `DELETE` (kembalikan saldo dompet + hapus file struk)
+* [x] Lengkapi `api/transactions.php` untuk edit (`POST ?id=...` + `_method=PUT`, penyesuaian selisih saldo, ganti/hapus struk) dan `DELETE` (kembalikan saldo dompet + hapus file struk)
 * [ ] Lengkapi `src/pages/TransactionsPage.jsx` di dalam `Layout.jsx`: upload & preview foto struk, filter dompet/kategori/rentang tanggal, serta integrasi `ConfirmModal` dan `Toast`
 
 ## Fase 4: Ringkasan, Grafik & Polish UI (Paralel)
