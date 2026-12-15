@@ -25,8 +25,8 @@ Zaza memprioritaskan Auth terlebih dahulu karena semua endpoint lain bergantung 
 
 ### Taqim
 
-* [ ] Buat helper upload & validasi gambar struk (`api/upload.php`: cek ekstensi JPG/PNG/WEBP, MIME type, ukuran maksimal 2MB, nama file unik, simpan & hapus file)
-* [ ] Mulai buat `api/transactions.php` untuk `GET` (dengan filter `wallet_id`, `category_id`, `start_date`, `end_date`) dan `POST` (`multipart/form-data` + update saldo dompet secara atomik)
+* [x] Buat helper upload & validasi gambar struk (`api/upload.php`: cek ekstensi JPG/PNG/WEBP, MIME type, ukuran maksimal 2MB, nama file unik, simpan & hapus file)
+* [x] Mulai buat `api/transactions.php` untuk `GET` (dengan filter `wallet_id`, `category_id`, `start_date`, `end_date`) dan `POST` (`multipart/form-data` + update saldo dompet secara atomik)
 * [ ] Buat kerangka `src/pages/TransactionsPage.jsx` untuk daftar transaksi dan form tambah transaksi
 
 ## Fase 3: Fitur Inti CRUD (Paralel)
