@@ -39,7 +39,7 @@ export default function Toast({ toast, onClose, duration = 3500}) {
         <div
             role="status"
             aria-live="polite"
-            className={`fixed bottom-5 right-5 z-50 flex items-center gap-3 maax-w-sm w-full px-4 py-3 rounded-xl border shadow-md ${variant.container}`}
+            className={`fixed bottom-5 right-5 z-50 flex items-center gap-3 max-w-sm w-full px-4 py-3 rounded-xl border shadow-md ${variant.container}`}
         >
             <Icon size={20} className={`shrink-0 ${variant.iconColor}`} />
             <p className="text-sm font-medium flex-1">{toast.message}</p>
