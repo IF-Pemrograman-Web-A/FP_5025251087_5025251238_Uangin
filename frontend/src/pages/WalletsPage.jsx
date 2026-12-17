@@ -166,7 +166,7 @@ export default function WalletsPage() {
                     </p>
                 </div>
 
-                <button type="button" onClick={openCreateModal} className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium transition-colors cursor-pointer">
+                <button type="button" onClick={openCreateModal} className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors cursor-pointer">
                     <Plus size={18} />
                     <span>Tambah Dompet</span>
                 </button>
@@ -196,7 +196,7 @@ export default function WalletsPage() {
                     <p className="text-sm text-slate-500 mb-4">
                         Tambahkan dompet untuk mulai mencatat transaksi.
                     </p>
-                    <button type="button" onClick={openCreateModal} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium transition-colors cursor-pointer">
+                    <button type="button" onClick={openCreateModal} className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors cursor-pointer">
                         <Plus size={16} />
                         <span>Tambah Dompet</span>
                     </button>
