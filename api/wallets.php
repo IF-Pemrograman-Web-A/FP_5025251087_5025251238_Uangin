@@ -56,6 +56,9 @@ function handleCreateWallet(PDO $pdo, int $userId): void
     if(!empty($errors)) {
         jsonResponse(false, 'Data dompet tidak valid', null, 422, $errors);
     }
+    if(isDuplicateWallet($pdo, $userId, $name, $type)){
+        jsonResponse(false, 'Dompet dengan nama dan tipe tersebut sudah ada', null, 409);
+    }
     $balance = (float) $balanceRaw;
 
     $stmt = $pdo->prepare(
@@ -82,12 +85,15 @@ function handleUpdateWallet(PDO $pdo, int $userId): void
     if (!$existing) {
         jsonResponse(false, 'Dompet tidak ditemukan', null, 404);
     }
-
+    
     $name = trim((string) ($input['name'] ?? $existig['name']));
     $type = strtolower(trim((string) ($input['type'] ?? $existing['type'])));
     $balanceRaw = $input['balance'] ?? $existing['balance'];
-
+    
     $errors = validateWalletInput($name, $type, $balanceRaw);
+    if(isDuplicateWallet($pdo, $userId, $name, $type, $id)){
+        jsonResponse(false, 'Dompet dengan nama dan tipe tersebut sudah ada', null, 409);
+    }
     if (!empty($errors)) {
         jsonResponse(false, 'Data dompet tidak valid', null, 422, $errors);
     }
@@ -152,6 +158,30 @@ function validateWalletInput(string $name, string $type, mixed $balanceRaw): arr
     }
 
     return $errors;
+}
+
+function isDuplicateWallet(
+    PDO $pdo,
+    int $userId,
+    string $name,
+    string $type,
+    ?int $excludeId = null
+): bool {
+    if ($excludeId !== null) {
+        $stmt = $pdo->prepare(
+            'SELECT COUNT(*) FROM wallets
+             WHERE user_id = ? AND LOWER(name) = LOWER(?) AND type = ? AND id != ?'
+        );
+        $stmt->execute([$userId, $name, $type, $excludeId]);
+    } else {
+        $stmt = $pdo->prepare(
+            'SELECT COUNT(*) FROM wallets
+             WHERE user_id = ? AND LOWER(name) = LOWER(?) AND type = ?'
+        );
+        $stmt->execute([$userId, $name, $type]);
+    }
+
+    return (int) $stmt->fetchColumn() > 0;
 }
 
 function fetchOwnedWallet(PDO $pdo, int $id, int $userId): ?array
