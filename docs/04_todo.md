@@ -37,7 +37,7 @@ Zaza memprioritaskan Auth terlebih dahulu karena semua endpoint lain bergantung 
 * [x] Buat `api/wallets.php` (`GET`, `POST`, `PUT`, `DELETE` — hanya data milik `user_id` login)
 * [x] Buat `src/pages/WalletsPage.jsx` (daftar dompet, kartu total saldo, form tambah/edit, hapus dengan `ConfirmModal`)
 * [x] Buat `api/categories.php` (`GET`, `POST`, `PUT`, `DELETE` — balas `409` jika kategori masih dipakai transaksi)
-* [ ] Buat `src/pages/CategoriesPage.jsx` (daftar kategori, color picker, form tambah/edit, hapus dengan `ConfirmModal`)
+* [x] Buat `src/pages/CategoriesPage.jsx` (daftar kategori, color picker, form tambah/edit, hapus dengan `ConfirmModal`)
 
 ### Taqim
 
