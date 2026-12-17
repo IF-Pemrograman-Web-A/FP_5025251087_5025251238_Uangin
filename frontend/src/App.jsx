@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Layout from './components/Layout';
 import AuthPage from './pages/AuthPage';
+import WalletsPage from './pages/WalletsPage';
 
 function FullPageLoader() {
     return (
@@ -63,7 +64,7 @@ export default function App() {
                             path="transactions"
                             element={<PlaceholderPage title="Transaksi" />}
                         />
-                        <Route path="wallets" element={<PlaceholderPage title="Dompet" />} />
+                        <Route path="wallets" element={<WalletsPage />} />
                         <Route
                             path="categories"
                             element={<PlaceholderPage title="Kategori" />}

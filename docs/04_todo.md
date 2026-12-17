@@ -33,10 +33,10 @@ Zaza memprioritaskan Auth terlebih dahulu karena semua endpoint lain bergantung 
 
 ### Zaza
 
-* [ ] Buat komponen bersama `src/components/ConfirmModal.jsx` (support keyboard `Esc`/`Enter`) dan `src/components/Toast.jsx`
-* [ ] Buat `api/wallets.php` (`GET`, `POST`, `PUT`, `DELETE` — hanya data milik `user_id` login)
-* [ ] Buat `src/pages/WalletsPage.jsx` (daftar dompet, kartu total saldo, form tambah/edit, hapus dengan `ConfirmModal`)
-* [ ] Buat `api/categories.php` (`GET`, `POST`, `PUT`, `DELETE` — balas `409` jika kategori masih dipakai transaksi)
+* [x] Buat komponen bersama `src/components/ConfirmModal.jsx` (support keyboard `Esc`/`Enter`) dan `src/components/Toast.jsx`
+* [x] Buat `api/wallets.php` (`GET`, `POST`, `PUT`, `DELETE` — hanya data milik `user_id` login)
+* [x] Buat `src/pages/WalletsPage.jsx` (daftar dompet, kartu total saldo, form tambah/edit, hapus dengan `ConfirmModal`)
+* [x] Buat `api/categories.php` (`GET`, `POST`, `PUT`, `DELETE` — balas `409` jika kategori masih dipakai transaksi)
 * [ ] Buat `src/pages/CategoriesPage.jsx` (daftar kategori, color picker, form tambah/edit, hapus dengan `ConfirmModal`)
 
 ### Taqim
