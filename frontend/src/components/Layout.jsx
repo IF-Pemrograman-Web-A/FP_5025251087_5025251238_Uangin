@@ -14,8 +14,8 @@ import { useAuth } from "../context/AuthContext";
 const navItems = [
     { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
     { to: "/transactions", label: "Transaksi", icon: ArrowLeftRight },
-    { to: "/wallets", label: "Dompet", icon: Wallet },
     { to: "/categories", label: "Kategori", icon: Tag },
+    { to: "/wallets", label: "Dompet", icon: Wallet },
 ];
 
 export default function Layout() {

@@ -13,13 +13,13 @@ switch ($method){
         handleGetCategories($pdo, $userId);
         break;
     case 'POST':
-        handleCreateCategories($pdo, $userId);
+        handleCreateCategory($pdo, $userId);
         break;
     case 'PUT':
-        handleUpdateCategories($pdo, $userId);
+        handleUpdateCategory($pdo, $userId);
         break;
     case 'DELETE':
-        handleDeleteCategories($pdo, $userId);
+        handleDeleteCategory($pdo, $userId);
         break;
     default:
         jsonResponse(false, 'Metode HTTP tidak diizinkan.', null, 405);
@@ -35,7 +35,7 @@ function handleGetCategories(PDO $pdo, int $userId): void
         }
 
         $stmt = $pdo->prepare(
-            'SELECT id, name, type, created_at
+            'SELECT id, name, type, color, created_at
             FROM categories
             WHERE user_id = ? AND type = ?
             ORDER BY name ASC, id DESC'
@@ -43,7 +43,7 @@ function handleGetCategories(PDO $pdo, int $userId): void
         $stmt->execute([$userId, $typeFilter]);
     } else {
         $stmt = $pdo->prepare(
-            'SELECT id, name, type, created_at
+            'SELECT id, name, type, color, created_at
             FROM categories
             WHERE user_id = ?
             ORDER BY name ASC, id DESC'
@@ -66,6 +66,7 @@ function handleCreateCategory(PDO $pdo, int $userId): void
     $input = getJsonInput();
     $name = trim((string) ($input['name'] ?? ''));
     $type = strtolower(trim((string) ($input['type'] ?? 'keluar')));
+    $color = trim((string) ($input['color'] ?? '#3b82f6'));
 
     $errors = validateCategoryInput($name, $type);
     if(!empty($errors)){
@@ -76,9 +77,9 @@ function handleCreateCategory(PDO $pdo, int $userId): void
     }
 
     $stmt = $pdo->prepare(
-        'INSER INTO categories (user_id, name, type) VALUES (?, ?, ?)'
+        'INSERT INTO categories (user_id, name, type, color) VALUES (?, ?, ?, ?)'
     );
-    $stmt->execute([$userId, $name, $type]);
+    $stmt->execute([$userId, $name, $type, $color]);
 
     $id = (int) $pdo->lastInsertId();
     $category = fetchOwnedCategory($pdo, $id, $userId);
@@ -94,11 +95,12 @@ function handleUpdateCategory(PDO $pdo, int $userId): void
         jsonResponse(false, 'ID kategori tidak valid', null, 400);
     }
     $existing = fetchOwnedCategory($pdo, $id, $userId);
-    if(!existing){
+    if(!$existing){
         jsonResponse(false, 'Kategori tidak ditemukan', null, 404);
     }
     $name = trim((string) ($input['name'] ?? $existing['name']));
     $type = strtolower(trim((string) ($input['type'] ?? $existing['type'])));
+    $color = trim((string) ($input['color'] ?? '#3b82f6'));
 
     $errors = validateCategoryInput($name, $type);
     if(!empty($errors)){
@@ -110,10 +112,10 @@ function handleUpdateCategory(PDO $pdo, int $userId): void
 
     $stmt = $pdo->prepare(
         'UPDATE categories
-        SET name = ?, type = ?
+        SET name = ?, type = ?, color = ?
         WHERE id = ? AND user_id = ?'
     );
-    $stmt->execute([$name, $type, $id, $userId]);
+    $stmt->execute([$name, $type, $color, $id, $userId]);
 
     $updated = fetchOwnedCategory($pdo, $id, $userId);
 
@@ -202,7 +204,7 @@ function isDuplicateCategory(
 function fetchOwnedCategory(PDO $pdo, int $id, int $userId): ?array
 {
     $stmt = $pdo->prepare(
-        'SELECT id, name, type, created_at
+        'SELECT id, name, type, color, created_at
          FROM categories
          WHERE id = ? AND user_id = ?
          LIMIT 1'
