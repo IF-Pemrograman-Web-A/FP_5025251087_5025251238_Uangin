@@ -157,107 +157,109 @@ export default function WalletsPage() {
     }
 
     return (
-        <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <div>
-                    <h1 className="text-3xl font-bold text-slate-900">Dompet</h1>
-                    <p className="text-sm text-slate-500 mt-0.5">
-                        Kelola akun kas, rekening bank, dan e-wallet
-                    </p>
-                </div>
-
-                <button type="button" onClick={openCreateModal} className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors cursor-pointer">
-                    <Plus size={18} />
-                    <span>Tambah Dompet</span>
-                </button>
-            </div>
-
-            <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-6 text-white shadow-sm">
-                <div className="flex items-center justify-between">
+        <>
+            <div className="space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div>
-                        <p className="text-sm text-blue-100">Total Saldo</p>
-                        <p className="text-3xl font-bold mt-1">{formatRupiah(totalBalance)}</p>
-                        <p className="text-xs text-blue-100 mt-2">
-                            {wallets.length} dompet aktif
+                        <h1 className="text-3xl font-bold text-slate-900">Dompet</h1>
+                        <p className="text-sm text-slate-500 mt-0.5">
+                            Kelola akun kas, rekening bank, dan e-wallet
                         </p>
                     </div>
-                    <div className="p-3 rounded-xl bg-white/15">
-                        <Wallet size={28} />
-                    </div>
-                </div>
-            </div>
 
-            {loading ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {[1, 2, 3].map((n) => (
-                        <div
-                        key={n}
-                        className="h-36 rounded-xl bg-white border border-slate-200 p-5 animate-pulse"
-                        >
-                        <div className="h-4 w-24 bg-slate-200 rounded mb-3" />
-                        <div className="h-6 w-36 bg-slate-200 rounded mb-4" />
-                        <div className="h-3 w-20 bg-slate-100 rounded" />
-                        </div>
-                    ))}
-                </div>
-        ) : wallets.length === 0 ? (
-                <div className="big-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
-                    <Wallet size={48} className="mx-auto text-slate-400 mb-1" />
-                    <h2 className="text-base font-bold text-slate-500">
-                        Belum ada dompet
-                    </h2>
-                    <p className="text-sm text-slate-500 mb-4">
-                        Tambahkan dompet untuk mulai mencatat transaksi.
-                    </p>
-                    <button type="button" onClick={openCreateModal} className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors cursor-pointer">
-                        <Plus size={16} />
+                    <button type="button" onClick={openCreateModal} className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors cursor-pointer">
+                        <Plus size={18} />
                         <span>Tambah Dompet</span>
                     </button>
                 </div>
-            ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {wallets.map((wallet) => {
-                        const meta = getTypeMeta(wallet.type);
-                        const Icon = meta.icon;
 
-                        return (
-                            <div key={wallet.id} className="bg-white rounded-xl border border-slate-300 p-5 fledx flex-col justify-between hover:shadow-sm transition-shadow">
-                                <div className="flex items-start justify-betweeen gap-2">
-                                    <div className="flex items-center gap-3 min-w-0">
-                                        <div className={`p-2.5 rounded-lg shrink-0 ${meta.badge}`}>
-                                            <Icon size={20} />
-                                        </div>
-                                        <div className="min-w-0">
-                                            <h3 className="text-xl font-semibold text-slate-900">
-                                                {wallet.name}
-                                            </h3>
-                                            <span className="text-xs text-slate-500">
-                                                {meta.label}
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    <div className="flex items-center gap-1 shrink-0 ml-auto">
-                                        <button type="button" onClick={() => openEditModal(wallet)} aria-label={`Edit ${wallet.name}`} className="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer">
-                                            <Pencil size={16} />
-                                        </button>
-                                        <button type="button" onClick={() => setDeleteTarget(wallet)} aria-label={`Hapus ${wallet.name}`} className="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer">
-                                            <Trash2 size={16} />
-                                        </button>
-                                    </div>
-                                </div>
-                                <div className="mt-5 pt-4 border-t border-slate-200">
-                                    <p className="text-xs text-slate-500">Saldo</p>
-                                    <p className="text-xl font-bold text-slate-900">
-                                        {formatRupiah(wallet.balance)}
-                                    </p>
-                                </div>
-                            </div>
-                        );
-                    })}
+                <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-2xl p-6 text-white shadow-sm">
+                    <div className="flex items-center justify-between">
+                        <div>
+                            <p className="text-sm text-blue-100">Total Saldo</p>
+                            <p className="text-3xl font-bold mt-1">{formatRupiah(totalBalance)}</p>
+                            <p className="text-xs text-blue-100 mt-2">
+                                {wallets.length} dompet aktif
+                            </p>
+                        </div>
+                        <div className="p-3 rounded-xl bg-white/15">
+                            <Wallet size={28} />
+                        </div>
+                    </div>
                 </div>
-            )}
-            
+
+                {loading ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {[1, 2, 3].map((n) => (
+                            <div
+                            key={n}
+                            className="h-36 rounded-xl bg-white border border-slate-200 p-5 animate-pulse"
+                            >
+                            <div className="h-4 w-24 bg-slate-200 rounded mb-3" />
+                            <div className="h-6 w-36 bg-slate-200 rounded mb-4" />
+                            <div className="h-3 w-20 bg-slate-100 rounded" />
+                            </div>
+                        ))}
+                    </div>
+            ) : wallets.length === 0 ? (
+                    <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
+                        <Wallet size={48} className="mx-auto text-slate-400 mb-1" />
+                        <h2 className="text-base font-bold text-slate-500">
+                            Belum ada dompet
+                        </h2>
+                        <p className="text-sm text-slate-500 mb-4">
+                            Tambahkan dompet untuk mulai mencatat transaksi.
+                        </p>
+                        <button type="button" onClick={openCreateModal} className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors cursor-pointer">
+                            <Plus size={16} />
+                            <span>Tambah Dompet</span>
+                        </button>
+                    </div>
+                ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {wallets.map((wallet) => {
+                            const meta = getTypeMeta(wallet.type);
+                            const Icon = meta.icon;
+
+                            return (
+                                <div key={wallet.id} className="bg-white rounded-xl border border-slate-300 p-5 fledx flex-col justify-between hover:shadow-sm transition-shadow">
+                                    <div className="flex items-start justify-betweeen gap-2">
+                                        <div className="flex items-center gap-3 min-w-0">
+                                            <div className={`p-2.5 rounded-lg shrink-0 ${meta.badge}`}>
+                                                <Icon size={20} />
+                                            </div>
+                                            <div className="min-w-0">
+                                                <h3 className="text-xl font-semibold text-slate-900">
+                                                    {wallet.name}
+                                                </h3>
+                                                <span className="text-xs text-slate-500">
+                                                    {meta.label}
+                                                </span>
+                                            </div>
+                                        </div>
+
+                                        <div className="flex items-center gap-1 shrink-0 ml-auto">
+                                            <button type="button" onClick={() => openEditModal(wallet)} aria-label={`Edit ${wallet.name}`} className="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer">
+                                                <Pencil size={16} />
+                                            </button>
+                                            <button type="button" onClick={() => setDeleteTarget(wallet)} aria-label={`Hapus ${wallet.name}`} className="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer">
+                                                <Trash2 size={16} />
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div className="mt-5 pt-4 border-t border-slate-200">
+                                        <p className="text-xs text-slate-500">Saldo</p>
+                                        <p className="text-xl font-bold text-slate-900">
+                                            {formatRupiah(wallet.balance)}
+                                        </p>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                )}
+                
+            </div>
             {formOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50" role="dialog" aria-modal="true" onClick={closeFormModal}>
                     <div className="w-full max-w-md bg-white rounded-2xl shadow-lg border border-slate-200 p-6" onClick={(e) => e.stopPropagation()}>
@@ -317,12 +319,12 @@ export default function WalletsPage() {
                                     id="wallet-balance"
                                     type="number"
                                     min="0"
-                                    step="any"
+                                    step={1000}
                                     required
                                     value={balance}
                                     onChange={(e) => setBalance(e.target.value)}
                                     placeholder="0"
-                                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text0sm focus:outline-none focus:ring-2 focus:ring-blue-500 focusz:border-blue-500"
+                                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focusz:border-blue-500"
                                 />
                                 {fieldErrors.balance && (
                                     <p className="text-xs text-red-600 mt-1">
@@ -359,6 +361,6 @@ export default function WalletsPage() {
             />
 
             <Toast toast={toast} onClose={() => setToast(null)}/>
-        </div>
+        </>
     );
 }

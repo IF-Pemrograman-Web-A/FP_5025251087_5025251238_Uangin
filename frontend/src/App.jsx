@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import Layout from './components/Layout';
 import AuthPage from './pages/AuthPage';
 import WalletsPage from './pages/WalletsPage';
+import TransactionsPage from './pages/TransictionsPage';
 
 function FullPageLoader() {
     return (
@@ -61,8 +62,7 @@ export default function App() {
                     >
                         <Route index element={<PlaceholderPage title="Dashboard" />} />
                         <Route
-                            path="transactions"
-                            element={<PlaceholderPage title="Transaksi" />}
+                            path="transactions" element={<TransactionsPage />}
                         />
                         <Route path="wallets" element={<WalletsPage />} />
                         <Route
