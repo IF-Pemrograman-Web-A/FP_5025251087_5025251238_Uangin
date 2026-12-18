@@ -4,6 +4,7 @@ import Layout from './components/Layout';
 import AuthPage from './pages/AuthPage';
 import WalletsPage from './pages/WalletsPage';
 import CategoriesPage from './pages/CategoriesPage';
+import TransactionsPage from './pages/Transactionspages';
 
 function FullPageLoader() {
     return (
@@ -64,7 +65,7 @@ export default function App() {
                         <Route path="wallets" element={<WalletsPage />} />
                         <Route path="categories" element={<CategoriesPage />}/>
                         <Route
-                            path="transactions" element={<PlaceholderPage title="Transactions" />}
+                            path="transactions" element={<TransactionsPage/>}
                         />
                     </Route>
 
