@@ -191,8 +191,8 @@ npx newman run docs/postman.json
 | assertions | 12 | 0 |
 
 Total run duration: 9.4s  
-Total data received: 824B (approx)
-Average response time: 1105ms [min: 745ms, max: 1534ms, s.d.: 206ms]
+Total data received: 824B (approx)  
+Average response time: 1105ms [min: 745ms, max: 1534ms, s.d.: 206ms]  
 
 Opsi 2: via Aplikasi Postman
 1. Buka **Postman** → klik **Import** → pilih file `docs/uangin.postman_collection.json`.
