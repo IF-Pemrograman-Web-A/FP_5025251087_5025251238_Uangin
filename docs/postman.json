@@ -1,0 +1,220 @@
+{
+  "info": {
+    "name": "Uangin API Collection",
+    "description": "Koleksi API dan Automated Test untuk aplikasi Uangin",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://fp50252510875025251238uangin-production.up.railway.app/api"
+    },
+    {
+      "key": "test_email",
+      "value": "tester{{$randomInt}}@uangin.test"
+    },
+    {
+      "key": "test_password",
+      "value": "Password123!"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth - Cek /me tanpa login (Negative)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Test 1: Response berupa JSON', function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "pm.test('Test 2: Akses ditolak jika belum login', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json.success).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/me.php"
+      }
+    },
+    {
+      "name": "2. Auth - Register Akun Baru",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('test_email', 'tester' + Date.now() + '@uangin.test');"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Test 3: Status code 200 atau 201', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              "pm.test('Test 4: Response time < 2000ms', function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Automated Tester\",\n  \"email\": \"{{test_email}}\",\n  \"password\": \"{{test_password}}\"\n}"
+        },
+        "url": "{{base_url}}/register.php"
+      }
+    },
+    {
+      "name": "3. Auth - Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Test 5: Login berhasil (HTTP 200)', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Test 6: Response JSON memiliki properti success', function () {",
+              "    const json = pm.response.json();",
+              "    pm.expect(json).to.have.property('success');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{test_email}}\",\n  \"password\": \"{{test_password}}\"\n}"
+        },
+        "url": "{{base_url}}/login.php"
+      }
+    },
+    {
+      "name": "4. Auth - Cek /me setelah login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Test 7: Status code 200 pada /me.php', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/me.php"
+      }
+    },
+    {
+      "name": "5. Wallets - Get Daftar Dompet",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Test 8: GET /wallets.php mengembalikan HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Test 9: Response /wallets.php valid JSON', function () {",
+              "    pm.response.to.be.json;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/wallets.php"
+      }
+    },
+    {
+      "name": "6. Categories - Get Daftar Kategori",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Test 10: GET /categories.php mengembalikan HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/categories.php"
+      }
+    },
+    {
+      "name": "7. Transactions - Get Daftar Transaksi",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Test 11: GET /transactions.php mengembalikan HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/transactions.php"
+      }
+    },
+    {
+      "name": "8. Auth - Logout",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Test 12: Logout mengembalikan HTTP 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/logout.php"
+      }
+    }
+  ]
+}
