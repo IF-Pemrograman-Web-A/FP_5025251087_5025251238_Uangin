@@ -189,6 +189,7 @@ npx newman run docs/postman.json
 | test-scripts | 8 | 0|
 | prerequest-scripts | 1 | 0|
 | assertions | 12 | 0 |
+
 Total run duration: 9.4s  
 Total data received: 824B (approx)
 Average response time: 1105ms [min: 745ms, max: 1534ms, s.d.: 206ms]
@@ -198,4 +199,3 @@ Opsi 2: via Aplikasi Postman
 2. Klik kanan pada koleksi **Uangin API Collection** → pilih **Run collection**.
 3. Klik tombol **Run Uangin API Collection** untuk menjalankan seluruh 12 automated test secara berurutan.  
 ![Postman Result](docs/postman_result.png)
-=======
