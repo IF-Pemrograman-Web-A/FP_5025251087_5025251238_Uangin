@@ -86,7 +86,7 @@ export default function TransactionsPage() {
         setSubmitting(true);
 
         //kalau offline, simpan ke IndexedDB
-        if(!navigator.online){
+        if(!navigator.onLine){
             try {
                 await saveOfflineTransaction(form);
                 setToast({
