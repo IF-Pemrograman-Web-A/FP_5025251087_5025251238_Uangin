@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { FinanceProvider } from './context/FinanceContext';
 import Layout from './components/Layout';
 import AuthPage from './pages/AuthPage';
 import WalletsPage from './pages/WalletsPage';
@@ -30,38 +31,38 @@ function PublicOnlyRoute({ children }) {
 }
 
 export default function App() {
-    return (
+    return(
         <AuthProvider>
-            <BrowserRouter>
-                <Routes>
-                    <Route
-                        path="/login"
-                        element={
-                            <PublicOnlyRoute>
-                                <AuthPage />
-                            </PublicOnlyRoute>
-                        }
-                    />
-
-                    <Route
-                        path="/"
-                        element={
-                            <ProtectedRoute>
-                                <Layout />
-                            </ProtectedRoute>
-                        }
-                    >
-                        <Route index element={<DashboardPage />} />
-                        <Route path="wallets" element={<WalletsPage />} />
-                        <Route path="categories" element={<CategoriesPage />}/>
+            <FinanceProvider>
+                <BrowserRouter>
+                    <Routes>
                         <Route
-                            path="transactions" element={<TransactionsPage/>}
+                            path="/login"
+                            element={
+                                <PublicOnlyRoute>
+                                    <AuthPage />
+                                </PublicOnlyRoute>
+                            }
                         />
-                    </Route>
 
-                    <Route path="*" element={<Navigate to="/" replace />} />
-                </Routes>
-            </BrowserRouter>
+                        <Route
+                            path="/"
+                            element={
+                                <ProtectedRoute>
+                                    <Layout />
+                                </ProtectedRoute>
+                            }
+                        >
+                            <Route index element={<DashboardPage />} />
+                            <Route path="wallets" element={<WalletsPage />} />
+                            <Route path="categories" element={<CategoriesPage />}/>
+                            <Route path="transactions" element={<TransactionsPage/>} />
+                        </Route>
+
+                        <Route path="*" element={<Navigate to="/" replace />} />
+                    </Routes>
+                </BrowserRouter>
+            </FinanceProvider>
         </AuthProvider>
     );
 }

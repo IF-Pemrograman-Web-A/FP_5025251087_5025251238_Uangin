@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useFinance } from "../context/FinanceContext";
 import {
     Bar,
     BarChart,
@@ -105,31 +106,17 @@ function IncomeExpenseChart({ data, xKey, formatX }) {
 
 export default function DashboardPage() {
     const [summary, setSummary] = useState(null); //data dari summary.php
-    const [wallets, setWallets] = useState([]); //isi dropdown filter dompet
     const [filters, setFilters] = useState(EMPTY_FILTERS);
     const [categoryType, setCategoryType] = useState("keluar"); //pie: keluar/masuk
     const [loading, setLoading] = useState(true);
     const [toast, setToast] = useState(null);
+    
+    const { wallets, transactions } = useFinance(); //isi dropdown filter dompet
 
     const dateError =
         filters.start_date !== "" &&
         filters.end_date !== "" &&
         filters.start_date > filters.end_date;
-
-    // ambil dompet sekali untuk dropdown filter
-    useEffect(() => {
-        let cancelled = false;
-        api.get("/wallets.php")
-            .then((res) => {
-                if (!cancelled) setWallets(res.data?.wallets ?? []);
-            })
-            .catch(() => {
-                // dropdown kosong saja, ringkasan tetap bisa tampil
-            });
-        return () => {
-            cancelled = true;
-        };
-    }, []);
 
     // ambil ringkasan setiap filter berubah
     useEffect(() => {
@@ -161,7 +148,7 @@ export default function DashboardPage() {
         return () => {
             cancelled = true;
         };
-    }, [filters, dateError]);
+    }, [filters, dateError, wallets, transactions]);
 
     // ubah satu filter (loading dinyalakan di sini, bukan di effect)
     function updateFilter(name, value) {

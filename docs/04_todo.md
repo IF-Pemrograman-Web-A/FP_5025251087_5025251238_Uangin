@@ -27,7 +27,7 @@ Zaza memprioritaskan Auth terlebih dahulu karena semua endpoint lain bergantung 
 
 * [x] Buat helper upload & validasi gambar struk (`api/upload.php`: cek ekstensi JPG/PNG/WEBP, MIME type, ukuran maksimal 2MB, nama file unik, simpan & hapus file)
 * [x] Mulai buat `api/transactions.php` untuk `GET` (dengan filter `wallet_id`, `category_id`, `start_date`, `end_date`) dan `POST` (`multipart/form-data` + update saldo dompet secara atomik)
-* [ ] Buat kerangka `src/pages/TransactionsPage.jsx` untuk daftar transaksi dan form tambah transaksi
+* [x] Buat kerangka `src/pages/TransactionsPage.jsx` untuk daftar transaksi dan form tambah transaksi
 
 ## Fase 3: Fitur Inti CRUD (Paralel)
 
@@ -43,19 +43,19 @@ Zaza memprioritaskan Auth terlebih dahulu karena semua endpoint lain bergantung 
 
 * [x] Pasang `requireAuth()` di `api/transactions.php` dan pastikan semua query terisolasi per `user_id`
 * [x] Lengkapi `api/transactions.php` untuk edit (`POST ?id=...` + `_method=PUT`, penyesuaian selisih saldo, ganti/hapus struk) dan `DELETE` (kembalikan saldo dompet + hapus file struk)
-* [ ] Lengkapi `src/pages/TransactionsPage.jsx` di dalam `Layout.jsx`: upload & preview foto struk, filter dompet/kategori/rentang tanggal, serta integrasi `ConfirmModal` dan `Toast`
+* [x] Lengkapi `src/pages/TransactionsPage.jsx` di dalam `Layout.jsx`: upload & preview foto struk, filter dompet/kategori/rentang tanggal, serta integrasi `ConfirmModal` dan `Toast`
 
 ## Fase 4: Ringkasan, Grafik & Polish UI (Paralel)
 
 ### Taqim
 
-* [ ] Buat `api/summary.php` (`total_balance`, `total_income`, `total_expense`, `by_category`, `by_month`, `by_day`)
-* [ ] Buat `src/pages/DashboardPage.jsx`: kartu angka ringkasan dan grafik per kategori serta per bulan/harian (`recharts`)
+* [x] Buat `api/summary.php` (`total_balance`, `total_income`, `total_expense`, `by_category`, `by_month`, `by_day`)
+* [x] Buat `src/pages/DashboardPage.jsx`: kartu angka ringkasan dan grafik per kategori serta per bulan/harian (`recharts`)
 
 ### Zaza
 
-* [ ] Hubungkan state antar halaman agar perubahan transaksi/dompet langsung memperbarui UI tanpa reload
-* [ ] Pastikan indikator *loading*, pesan `Toast` sukses/gagal, dan *empty state* sudah terpasang merata di seluruh halaman
+* [x] Hubungkan state antar halaman agar perubahan transaksi/dompet langsung memperbarui UI tanpa reload
+* [x] Pastikan indikator *loading*, pesan `Toast` sukses/gagal, dan *empty state* sudah terpasang merata di seluruh halaman
 * [ ] Cek dan rapikan tampilan responsif di HP, tablet, dan desktop
 
 ## Fase 5: Kriteria Tambahan — Target Nilai Penuh (Paralel)

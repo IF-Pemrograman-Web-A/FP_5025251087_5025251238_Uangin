@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useFinance } from "../context/FinanceContext";
 import { 
     Wallet,
     Plus,
@@ -32,10 +33,9 @@ function getTypeMeta(type) {
 }
 
 export default function WalletsPage() {
-    const [wallets, setWallets] = useState([]);
-    const [loading, setloading] = useState(true);
-    const [toast, setToast] = useState(null);
+    const { wallets, setWallets, loading, refreshWallets } = useFinance();
 
+    const [toast, setToast] = useState(null);
     const [formOpen, setFormOpen] = useState(false);
     const [editingWallet, setEditingWallet] = useState(null);
     const [name, setName] = useState('');
@@ -46,25 +46,6 @@ export default function WalletsPage() {
 
     const [deleteTarget, setDeleteTarget] = useState(null);
     const [deleting, setDeleting] = useState(false);
-
-    async function fetchWallets() {
-        setloading(true);
-        try {
-            const res = await api.get('/wallets.php');
-            setWallets(res.data?.wallets || []);
-        } catch (err) {
-            setToast({
-                type: 'error',
-                message: err?.message || 'Gagal memuat daftar dompet',
-            });
-        } finally {
-            setloading(false);
-        }
-    }
-
-    useEffect(() => {
-        fetchWallets();
-    }, []);
 
     const totalBalance = useMemo(
         () => wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0),
@@ -109,18 +90,13 @@ export default function WalletsPage() {
 
         try {
             if (editingWallet) {
-                const res = await api.put(`/wallets.php?id=${editingWallet.id}`, payload);
-                const updated = res.data?.wallet;
-                setWallets((prev) =>
-                    prev.map((w) => (w.id === editingWallet.id ? updated : w))
-            );
-            setToast({ type: 'success', message: 'Dompet berhasil diperbarui' });
+                await api.put(`/wallets.php?id=${editingWallet.id}`, payload);
+                setToast({ type: 'success', message: 'Dompet berhasil diperbarui' });
             } else {
-                const res = await api.post('/wallets.php', payload);
-                const created = res.data?.wallet;
-                setWallets((prev) => [created, ...prev]);
+                await api.post('/wallets.php', payload);
                 setToast({ type: 'success', message: 'Dompet berhasil ditambahkan'});
             }
+            await refreshWallets();
             setFormOpen(false);
             setEditingWallet(null);
         } catch (err) {
@@ -142,7 +118,7 @@ export default function WalletsPage() {
 
         try {
             await api.delete(`/wallets.php?id=${deleteTarget.id}`);
-            setWallets((prev) => prev.filter((w) => w.id !== deleteTarget.id));
+            await refreshWallets();
             setToast({ type: 'success', message: 'Dompet berhasil dihapus'});
             setDeleteTarget(null);
         } catch(err) {

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useFinance } from "../context/FinanceContext";
 import {
     Tag,
     Plus,
@@ -29,8 +30,7 @@ const PRESET_COLORS = [
 const DEFAULT_COLOR = '#3b82f6';
 
 export default function CategoriesPage() {
-    const [categories, setCategories] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const { categories, setCategories, loading, refreshCategories } = useFinance();
     const [toast, setToast] = useState(null);
     const [filterType, setFilterType] = useState('all');
     const [formOpen, setFormOpen] = useState(false);
@@ -42,28 +42,6 @@ export default function CategoriesPage() {
     const [fieldErrors, setFieldErrors] = useState({});
     const [deleteTarget, setDeleteTarget] = useState(null);
     const [deleting, setDeleting] = useState(false);
-
-    async function fetchCategories() {
-        setLoading(true);
-        try {
-            const res = await api.get('/categories.php');
-            const list = Array.isArray(res?.data)
-                ? res.data
-                : res?.data?.categories || [];
-            setCategories(list);
-        } catch (err) {
-            setToast({
-                type: 'error',
-                message: err?.message || 'Gagal memuat daftar kategori',
-            });
-        } finally {
-            setLoading(false);
-        }
-    }
-
-    useEffect(() => {
-        fetchCategories();
-    }, []);
 
     const filteredCategories = useMemo(() => {
         if (filterType === 'all') return categories;
@@ -108,29 +86,14 @@ export default function CategoriesPage() {
 
         try {
             if (editingCategory) {
-                const res = await api.put(
-                    `/categories.php?id=${editingCategory.id}`,
-                    payload
-                );
-                const updated = res?.data?.category;
-                if (updated) {
-                    setCategories((prev) =>
-                        prev.map((c) => (c.id === updated.id ? updated : c))
-                    );
-                } else {
-                    await fetchCategories();
-                }
+                await api.put(`/categories.php?id=${editingCategory.id}`, payload);
                 setToast({ type: 'success', message: 'Kategori berhasil diperbarui' });
             } else {
-                const res = await api.post('/categories.php', payload);
-                const created = res?.data?.category;
-                if (created) {
-                    setCategories((prev) => [...prev, created]);
-                } else {
-                    await fetchCategories();
-                }
+                await api.post('/categories.php', payload);
                 setToast({ type: 'success', message: 'Kategori berhasil ditambahkan' });
             }
+
+            await refreshCategories();
             setFormOpen(false);
             setEditingCategory(null);
         } catch (err) {
@@ -152,7 +115,7 @@ export default function CategoriesPage() {
 
         try {
             await api.delete(`/categories.php?id=${deleteTarget.id}`);
-            setCategories((prev) => prev.filter((c) => c.id !== deleteTarget.id));
+            await refreshCategories();
             setToast({ type: 'success', message: 'Kategori berhasil dihapus' });
             setDeleteTarget(null);
         } catch (err) {

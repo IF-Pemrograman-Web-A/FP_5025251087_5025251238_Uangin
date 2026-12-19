@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useFinance } from "../context/FinanceContext";
 import api from "../services/api";
 import Toast from "../components/Toast";
 import ConfirmModal from "../components/ConfirmModal";
@@ -34,57 +35,22 @@ const EMPTY_FORM = {
 };
 
 export default function TransactionsPage() {
-    const [transactions, setTransaction] = useState([]); //daftar dri server
-    const [wallets, setWallets] = useState([]); //isi dropdown dompet
-    const [categories, setCategories] = useState([]); //isi dropdown kategori
-    const [loading, setLoading] = useState(true); //data blm dtg
+    const {
+        transactions,
+        wallets,
+        categories,
+        loading,
+        refreshTransactions,
+        refreshWallets,
+    } = useFinance();
+    
     const [toast, setToast] = useState(null); //pesan sukses/gagal (gantikan error)
-
     const [formOpen, setFormOpen] = useState(false); //modal form tampil/tidak
     const [form, setForm] = useState(EMPTY_FORM); //isian form
     const [submitting, setSubmitting] = useState(false); //lagi kirim data
 
     const [deleteTarget, setDeleteTarget] = useState(null); //transaksi yg mau dihapus
     const [deleting, setDeleting] = useState(false); //lagi proses hapus
-
-    // READ: ambil daftar transaksi dari server
-    async function fetchTransactions() {
-        setLoading(true);
-        try {
-            const res = await api.get("/transactions.php");
-            setTransaction(res.data ?? []);
-        } catch (err) {
-            setToast({
-                type: "error",
-                message: err?.message || "Gagal memuat transaksi",
-            });
-        } finally {
-            setLoading(false);
-        }
-    }
-
-    // ambil dompet + kategori untuk dropdown form
-    async function fetchOptions() {
-        try {
-            const [w, c] = await Promise.all([
-                api.get("/wallets.php"),
-                api.get("/categories.php"),
-            ]);
-            setWallets(w.data?.wallets ?? []);
-            setCategories(c.data?.categories ?? []);
-        } catch (err) {
-            setToast({
-                type: "error",
-                message: err?.message || "Gagal memuat dompet dan kategori",
-            });
-        }
-    }
-
-    useEffect(() => {
-        // oxlint-disable-next-line react/set-state-in-effect
-        fetchTransactions();
-        fetchOptions();
-    }, []);
 
     function openCreateModal() {
         setForm(EMPTY_FORM);
@@ -127,8 +93,8 @@ export default function TransactionsPage() {
                 type: "success",
                 message: "Transaksi berhasil ditambahkan",
             });
+            await Promise.all([refreshTransactions(), refreshWallets()]);
             setFormOpen(false);
-            fetchTransactions();
         } catch (err) {
             setToast({
                 type: "error",
@@ -149,7 +115,7 @@ export default function TransactionsPage() {
                 type: "success",
                 message: "Transaksi berhasil dihapus",
             });
-            fetchTransactions();
+            await Promise.all([refreshTransactions(), refreshWallets()]);
         } catch (err) {
             setToast({
                 type: "error",
