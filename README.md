@@ -128,7 +128,6 @@ Semua endpoint menggunakan base URL:
 ├── uploads/        # Penyimpanan file unggahan (bukti transaksi)
 └── Dockerfile      # Konfigurasi container PHP/Apache untuk Railway
 ```
-<<<<<<< HEAD
 
 ---
 
@@ -200,4 +199,3 @@ Opsi 2: via Aplikasi Postman
 3. Klik tombol **Run Uangin API Collection** untuk menjalankan seluruh 12 automated test secara berurutan.  
 ![Postman Result](docs/postman_result.png)
 =======
->>>>>>> fcf8c5f3e4569f2c773d5b5e4994ae2ca3f8c7ae
