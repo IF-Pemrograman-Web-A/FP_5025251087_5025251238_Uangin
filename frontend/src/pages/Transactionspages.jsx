@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useFinance } from "../context/FinanceContext";
+import { saveOfflineTransaction } from "../utils/offlineSync";
 import api from "../services/api";
 import Toast from "../components/Toast";
 import ConfirmModal from "../components/ConfirmModal";
@@ -83,6 +84,27 @@ export default function TransactionsPage() {
     async function handleSubmit(e) {
         e.preventDefault();
         setSubmitting(true);
+
+        //kalau offline, simpan ke IndexedDB
+        if(!navigator.online){
+            try {
+                await saveOfflineTransaction(form);
+                setToast({
+                    type: "success",
+                    message:
+                        "Sedang offline. Transaksi disimpan sementara dan akan otomatis disinkronkan saat online.",
+                });
+                setFormOpen(false);
+            } catch {
+                setToast({
+                    type: "error",
+                    message: "Gagal menyimpan transaksi offline",
+                });
+            } finally {
+                setSubmitting(false);
+            }
+            return;
+        }
 
         const body = new FormData();
         body.append("wallet_id", form.wallet_id);

@@ -2,22 +2,57 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { api } from "../services/api";
 
 const AuthContext = createContext(null);
+const USER_CACHE_KEY = "uangin_cached_user";
+
+function getCachedUser() {
+    try {
+        const raw = localStorage.getItem(USER_CACHE_KEY);
+        return raw ? JSON.parse(raw) : null;
+    } catch {
+        return null;
+    }
+}
+
+function setCachedUser(userData) {
+    if (userData) {
+        localStorage.setItem(USER_CACHE_KEY, JSON.stringify(userData));
+    } else {
+        localStorage.removeItem(USER_CACHE_KEY);
+    }
+}
 
 export function AuthProvider({ children }) {
-    const [user, setUser] = useState(null);
+    const [user, setUser] = useState(() => getCachedUser());
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         let active = true;
+
         async function checkSession() {
+            if (!navigator.onLine) {
+                if (active) {
+                    setUser(getCachedUser());
+                    setLoading(false);
+                }
+                return;
+            }
+
             try {
                 const res = await api.get("/me.php");
+                const currentUser = res.data?.user || null;
                 if (active) {
-                    setUser(res.data?.user);
+                    setUser(currentUser);
+                    setCachedUser(currentUser);
                 }
-            } catch {
+            } catch (err) {
                 if (active) {
-                    setUser(null);
+                    const status = err?.status || err?.response?.status;
+                    if (status === 401 || status === 403) {
+                        setUser(null);
+                        setCachedUser(null);
+                    } else {
+                        setUser(getCachedUser());
+                    }
                 }
             } finally {
                 if (active) {
@@ -37,6 +72,7 @@ export function AuthProvider({ children }) {
         const res = await api.post("/login.php", { email, password });
         const loggedInUser = res.data?.user || null;
         setUser(loggedInUser);
+        setCachedUser(loggedInUser);
         return loggedInUser;
     }
 
@@ -44,6 +80,7 @@ export function AuthProvider({ children }) {
         const res = await api.post("/register.php", { name, email, password });
         const newUser = res.data?.user || null;
         setUser(newUser);
+        setCachedUser(newUser);
         return newUser;
     }
 
@@ -52,6 +89,7 @@ export function AuthProvider({ children }) {
             await api.post("/logout.php");
         } finally {
             setUser(null);
+            setCachedUser(null);
         }
     }
 

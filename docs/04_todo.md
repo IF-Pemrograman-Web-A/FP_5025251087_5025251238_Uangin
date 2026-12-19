@@ -64,9 +64,9 @@ Kerjakan fase ini setelah semua fitur wajib (R1–R6) berjalan tanpa bug di loka
 
 ### Zaza (A1 — Offline / PWA)
 
-* [ ] Buat `frontend/public/manifest.json` + ikon agar aplikasi bisa di-install
-* [ ] Buat `frontend/public/sw.js` (Service Worker + cache) agar aplikasi tetap terbuka saat offline
-* [ ] Buat `frontend/src/utils/offlineSync.js` untuk menyimpan transaksi offline di **IndexedDB** dan sinkronisasi otomatis saat koneksi kembali online
+* [x] Buat `frontend/public/manifest.json` + ikon agar aplikasi bisa di-install
+* [x] Buat `frontend/public/sw.js` (Service Worker + cache) agar aplikasi tetap terbuka saat offline
+* [x] Buat `frontend/src/utils/offlineSync.js` untuk menyimpan transaksi offline di **IndexedDB** dan sinkronisasi otomatis saat koneksi kembali online
 
 ### Taqim (A3 — Testability)
 
