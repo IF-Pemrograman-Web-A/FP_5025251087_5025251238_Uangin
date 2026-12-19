@@ -5,6 +5,7 @@ import AuthPage from './pages/AuthPage';
 import WalletsPage from './pages/WalletsPage';
 import CategoriesPage from './pages/CategoriesPage';
 import TransactionsPage from './pages/Transactionspages';
+import DashboardPage from './pages/DashboardPage';
 
 function FullPageLoader() {
     return (
@@ -26,17 +27,6 @@ function PublicOnlyRoute({ children }) {
     if (loading) return <FullPageLoader />;
     if (user) return <Navigate to="/" replace />;
     return children;
-}
-
-function PlaceholderPage({ title }) {
-    return (
-        <div className="bg-white rounded-xl border border-slate-200 p-6">
-            <h1 className="text-xl font-bold text-slate-800">{title}</h1>
-            <p className="text-sm text-slate-500 mt-1">
-                Halaman ini akan diisi pada Fase 3.
-            </p>
-        </div>
-    );
 }
 
 export default function App() {
@@ -61,7 +51,7 @@ export default function App() {
                             </ProtectedRoute>
                         }
                     >
-                        <Route index element={<PlaceholderPage title="Dashboard" />} />
+                        <Route index element={<DashboardPage />} />
                         <Route path="wallets" element={<WalletsPage />} />
                         <Route path="categories" element={<CategoriesPage />}/>
                         <Route

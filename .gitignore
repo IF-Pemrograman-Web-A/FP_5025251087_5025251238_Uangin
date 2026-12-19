@@ -3,4 +3,4 @@ frontend/.env
 frontend/node_modules/
 frontend/dist/
 uploads/*
-!uploads/.gitkeep
+!uploads/.gitkeepnode_modules/
