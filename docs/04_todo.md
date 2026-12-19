@@ -56,7 +56,7 @@ Zaza memprioritaskan Auth terlebih dahulu karena semua endpoint lain bergantung 
 
 * [x] Hubungkan state antar halaman agar perubahan transaksi/dompet langsung memperbarui UI tanpa reload
 * [x] Pastikan indikator *loading*, pesan `Toast` sukses/gagal, dan *empty state* sudah terpasang merata di seluruh halaman
-* [ ] Cek dan rapikan tampilan responsif di HP, tablet, dan desktop
+* [x] Cek dan rapikan tampilan responsif di HP, tablet, dan desktop
 
 ## Fase 5: Kriteria Tambahan — Target Nilai Penuh (Paralel)
 

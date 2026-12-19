@@ -13,6 +13,13 @@ import {
     XAxis,
     YAxis,
 } from "recharts";
+import {
+    Wallet,
+    ArrowDownLeft,
+    ArrowUpRight,
+    BarChart3,
+    RotateCcw,
+} from "lucide-react";
 import api from "../services/api";
 import Toast from "../components/Toast";
 
@@ -60,13 +67,22 @@ function formatDay(value) {
     });
 }
 
-function SummaryCard({ label, value, valueClass }) {
+function SummaryCard({ label, value, valueClass, icon: Icon, iconBadge }) {
     return (
-        <div className="rounded-xl border border-slate-200 bg-white p-4">
-            <p className="text-sm text-slate-500">{label}</p>
-            <p className={`mt-1 text-xl font-bold ${valueClass}`}>
-                {formatRupiah(value)}
-            </p>
+        <div className="rounded-xl border border-slate-200 bg-white p-5 flex items-center justify-between gap-3">
+            <div className="min-w-0">
+                <p className="text-sm text-slate-500">{label}</p>
+                <p className={`mt-1 text-xl font-bold truncate ${valueClass}`}>
+                    {formatRupiah(value)}
+                </p>
+            </div>
+            {Icon && (
+                <div
+                    className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${iconBadge}`}
+                >
+                    <Icon size={20} />
+                </div>
+            )}
         </div>
     );
 }
@@ -177,8 +193,15 @@ export default function DashboardPage() {
 
     return (
         <>
-            <div className="space-y-4">
-                <h1 className="text-2xl font-bold">Dashboard</h1>
+            <div className="space-y-6">
+                <div>
+                    <h1 className="text-3xl font-bold text-slate-900">
+                        Dashboard
+                    </h1>
+                    <p className="text-sm text-slate-500 mt-0.5">
+                        Ringkasan saldo, pemasukan, dan pengeluaran
+                    </p>
+                </div>
 
                 <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-end">
                     <div className="flex-1">
@@ -209,7 +232,7 @@ export default function DashboardPage() {
                             htmlFor="dash-start"
                             className="mb-1 block text-sm font-medium text-slate-700"
                         >
-                            Dari tanggal
+                            Dari Tanggal
                         </label>
                         <input
                             id="dash-start"
@@ -226,7 +249,7 @@ export default function DashboardPage() {
                             htmlFor="dash-end"
                             className="mb-1 block text-sm font-medium text-slate-700"
                         >
-                            Sampai tanggal
+                            Sampai Tanggal
                         </label>
                         <input
                             id="dash-end"
@@ -242,9 +265,10 @@ export default function DashboardPage() {
                         <button
                             type="button"
                             onClick={resetFilters}
-                            className="cursor-pointer rounded-lg border border-slate-400 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                            className="inline-flex items-center justify-center gap-1.5 cursor-pointer rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
                         >
-                            Reset
+                            <RotateCcw size={15} />
+                            <span>Reset</span>
                         </button>
                     )}
                 </div>
@@ -256,30 +280,69 @@ export default function DashboardPage() {
                 )}
 
                 {loading || summary === null ? (
-                    <p>Memuat ringkasan...</p>
+                    <div className="space-y-4">
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                            {[1, 2, 3].map((n) => (
+                                <div
+                                    key={n}
+                                    className="rounded-xl border border-slate-200 bg-white p-5 animate-pulse"
+                                >
+                                    <div className="h-4 w-24 bg-slate-200 rounded mb-3" />
+                                    <div className="h-6 w-36 bg-slate-200 rounded" />
+                                </div>
+                            ))}
+                        </div>
+                        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+                            {[1, 2].map((n) => (
+                                <div
+                                    key={n}
+                                    className="h-72 rounded-xl border border-slate-200 bg-white p-5 animate-pulse"
+                                >
+                                    <div className="h-4 w-32 bg-slate-200 rounded mb-4" />
+                                    <div className="h-52 w-full bg-slate-100 rounded-lg" />
+                                </div>
+                            ))}
+                        </div>
+                    </div>
                 ) : (
                     <>
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                             <SummaryCard
                                 label="Total Saldo"
                                 value={summary.total_balance}
                                 valueClass="text-slate-900"
+                                icon={Wallet}
+                                iconBadge="bg-blue-50 text-blue-600"
                             />
                             <SummaryCard
                                 label="Total Pemasukan"
                                 value={summary.total_income}
                                 valueClass="text-emerald-600"
+                                icon={ArrowDownLeft}
+                                iconBadge="bg-emerald-50 text-emerald-600"
                             />
                             <SummaryCard
                                 label="Total Pengeluaran"
                                 value={summary.total_expense}
                                 valueClass="text-red-600"
+                                icon={ArrowUpRight}
+                                iconBadge="bg-red-50 text-red-600"
                             />
                         </div>
 
                         {isEmpty ? (
-                            <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
-                                Belum ada data transaksi untuk ditampilkan
+                            <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+                                <BarChart3
+                                    size={36}
+                                    className="mx-auto text-slate-400 mb-3"
+                                />
+                                <h2 className="text-base font-semibold text-slate-800">
+                                    Belum ada data transaksi
+                                </h2>
+                                <p className="text-sm text-slate-500 mt-1">
+                                    Tambahkan transaksi terlebih dahulu untuk
+                                    melihat grafik dan ringkasan keuanganmu.
+                                </p>
                             </div>
                         ) : (
                             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -298,10 +361,10 @@ export default function DashboardPage() {
                                                 onClick={() =>
                                                     setCategoryType(value)
                                                 }
-                                                className={`cursor-pointer rounded-lg px-3 py-1.5 text-sm font-medium ${
+                                                className={`cursor-pointer rounded-xl px-3.5 py-1.5 text-sm font-medium transition-colors ${
                                                     categoryType === value
                                                         ? "bg-blue-600 text-white"
-                                                        : "border border-slate-300 text-slate-700 hover:bg-slate-50"
+                                                        : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-50"
                                                 }`}
                                             >
                                                 {label}

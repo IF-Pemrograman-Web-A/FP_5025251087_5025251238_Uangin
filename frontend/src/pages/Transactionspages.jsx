@@ -3,7 +3,14 @@ import { useFinance } from "../context/FinanceContext";
 import api from "../services/api";
 import Toast from "../components/Toast";
 import ConfirmModal from "../components/ConfirmModal";
-import { Trash2 } from "lucide-react";
+import {
+    Trash2,
+    Plus,
+    X,
+    ArrowDownLeft,
+    ArrowUpRight,
+    Receipt
+} from "lucide-react";
 
 //nominal : Rpxx.xxx
 function formatRupiah(amount) {
@@ -132,55 +139,125 @@ export default function TransactionsPage() {
 
     return (
         <>
-            <div>
-                <div className="flex items-center justify-between mb-4">
-                    <h1 className="text-2xl font-bold">Transaksi</h1>
+            <div className="space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div>
+                        <h1 className="text-3xl font-bold text-slate-900">
+                            Transaksi
+                        </h1>
+                        <p className="text-sm text-slate-500 mt-0.5">
+                            Catat dan pantau seluruh pemasukan serta pengeluaran
+                        </p>
+                    </div>
                     <button
                         type="button"
                         onClick={openCreateModal}
-                        className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium cursor-pointer"
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors cursor-pointer"
                     >
-                        + Tambah Transaksi
+                        <Plus size={18} />
+                        <span>Tambah Transaksi</span>
                     </button>
                 </div>
 
                 {loading ? (
-                    <p>Memuat transaksi...</p>
-                ) : transactions.length === 0 ? (
-                    <p>Belum ada transaksi.</p>
-                ) : (
-                    <ul className="space-y-2">
-                        {transactions.map((t) => (
-                            <li
-                                key={t.id}
-                                className="flex flex-col gap-1 rounded-xl border border-gray-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between"
+                    <div className="space-y-3">
+                        {[1, 2, 3, 4].map((n) => (
+                            <div
+                                key={n}
+                                className="rounded-xl border border-slate-200 bg-white p-4 flex items-center justify-between animate-pulse"
                             >
-                                <div>
-                                    <p className="font-medium">{t.category_name}</p>
-                                    <p className="text-sm text-gray-500">
-                                        {formatDate(t.transaction_date)} · {t.wallet_name}
-                                        {t.note ? ` · ${t.note}` : ""}
-                                    </p>
-                                </div>
                                 <div className="flex items-center gap-3">
-                                    <p
-                                        className={`font-semibold ${t.type === "masuk" ? "text-emerald-600" : "text-red-600"
-                                            }`}
-                                    >
-                                        {t.type === "masuk" ? "+" : "-"}
-                                        {formatRupiah(t.amount)}
-                                    </p>
-                                    <button
-                                        type="button"
-                                        onClick={() => setDeleteTarget(t)}
-                                        aria-label={`Hapus transaksi ${t.category_name}`}
-                                        className="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
-                                    >
-                                        <Trash2 size={18} />
-                                    </button>
+                                    <div className="w-10 h-10 rounded-lg bg-slate-200" />
+                                    <div className="space-y-2">
+                                        <div className="h-4 w-32 bg-slate-200 rounded" />
+                                        <div className="h-3 w-48 bg-slate-100 rounded" />
+                                    </div>
                                 </div>
-                            </li>
+                                <div className="h-5 w-24 bg-slate-200 rounded" />
+                            </div>
                         ))}
+                    </div>
+                ) : transactions.length === 0 ? (
+                    <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
+                        <Receipt
+                            size={36}
+                            className="mx-auto text-slate-400 mb-3"
+                        />
+                        <h2 className="text-base font-semibold text-slate-800">
+                            Belum ada transaksi
+                        </h2>
+                        <p className="text-sm text-slate-500 mt-1 mb-4">
+                            Tambahkan transaksi untuk mulai mencatat arus kasmu.
+                        </p>
+                        <button
+                            type="button"
+                            onClick={openCreateModal}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium transition-colors cursor-pointer"
+                        >
+                            <Plus size={16} />
+                            <span>Tambah Transaksi</span>
+                        </button>
+                    </div>
+                ) : (
+                    <ul className="space-y-3">
+                        {transactions.map((t) => {
+                            const isIncome = t.type === "masuk";
+
+                            return (
+                                <li
+                                    key={t.id}
+                                    className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 hover:border-slate-300 transition-colors sm:flex-row sm:items-center sm:justify-between"
+                                >
+                                    <div className="flex items-center gap-3 min-w-0">
+                                        <div
+                                            className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
+                                                isIncome
+                                                    ? "bg-emerald-50 text-emerald-600"
+                                                    : "bg-red-50 text-red-600"
+                                            }`}
+                                        >
+                                            {isIncome ? (
+                                                <ArrowDownLeft size={18} />
+                                            ) : (
+                                                <ArrowUpRight size={18} />
+                                            )}
+                                        </div>
+
+                                        <div className="min-w-0">
+                                            <p className="font-semibold text-slate-900 truncate">
+                                                {t.category_name}
+                                            </p>
+                                            <p className="text-sm text-slate-500 truncate">
+                                                {formatDate(t.transaction_date)}{" "}
+                                                · {t.wallet_name}
+                                                {t.note ? ` · ${t.note}` : ""}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                                        <p
+                                            className={`font-semibold ${
+                                                isIncome
+                                                    ? "text-emerald-600"
+                                                    : "text-red-600"
+                                            }`}
+                                        >
+                                            {isIncome ? "+" : "-"}
+                                            {formatRupiah(t.amount)}
+                                        </p>
+                                        <button
+                                            type="button"
+                                            onClick={() => setDeleteTarget(t)}
+                                            aria-label={`Hapus transaksi ${t.category_name}`}
+                                            className="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                                        >
+                                            <Trash2 size={16} />
+                                        </button>
+                                    </div>
+                                </li>
+                            );
+                        })}
                     </ul>
                 )}
             </div>
@@ -196,27 +273,45 @@ export default function TransactionsPage() {
                         className="w-full max-w-md bg-white rounded-2xl shadow-lg border border-slate-200 p-6"
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <h2 className="text-lg font-semibold text-slate-900 mb-4">
-                            Tambah Transaksi
-                        </h2>
+                        <div className="flex items-center justify-between mb-4">
+                            <h2 className="text-lg font-semibold text-slate-900">
+                                Tambah Transaksi
+                            </h2>
+                            <button
+                                type="button"
+                                disabled={submitting}
+                                onClick={closeFormModal}
+                                aria-label="Tutup form"
+                                className="p-1 rounded-lg text-slate-500 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"
+                            >
+                                <X size={18} />
+                            </button>
+                        </div>
 
                         <form onSubmit={handleSubmit} className="space-y-4">
-                            <div>
-                                <label
-                                    htmlFor="tx-type"
-                                    className="block text-sm font-medium text-slate-700 mb-1"
+                            <div className="grid grid-cols-2 gap-2 p-1 rounded-lg bg-slate-100">
+                                <button
+                                    type="button"
+                                    onClick={() => changeType("keluar")}
+                                    className={`py-2 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+                                        form.type === "keluar"
+                                            ? "bg-white text-red-600 shadow-xs"
+                                            : "text-slate-600 hover:text-slate-900"
+                                    }`}
                                 >
-                                    Jenis
-                                </label>
-                                <select
-                                    id="tx-type"
-                                    value={form.type}
-                                    onChange={(e) => changeType(e.target.value)}
-                                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white"
+                                    Pengeluaran
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => changeType("masuk")}
+                                    className={`py-2 rounded-md text-sm font-medium transition-colors cursor-pointer ${
+                                        form.type === "masuk"
+                                            ? "bg-white text-emerald-600 shadow-xs"
+                                            : "text-slate-600 hover:text-slate-900"
+                                    }`}
                                 >
-                                    <option value="keluar">Pengeluaran</option>
-                                    <option value="masuk">Pemasukan</option>
-                                </select>
+                                    Pemasukan
+                                </button>
                             </div>
 
                             <div>
@@ -229,9 +324,11 @@ export default function TransactionsPage() {
                                 <select
                                     id="tx-wallet"
                                     value={form.wallet_id}
-                                    onChange={(e) => updateField("wallet_id", e.target.value)}
+                                    onChange={(e) =>
+                                        updateField("wallet_id", e.target.value)
+                                    }
                                     required
-                                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white"
+                                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                                 >
                                     <option value="">Pilih dompet</option>
                                     {wallets.map((w) => (
@@ -289,7 +386,7 @@ export default function TransactionsPage() {
                                     htmlFor="tx-date"
                                     className="block text-sm font-medium text-slate-700 mb-1"
                                 >
-                                    Tanggal (kosongkan untuk sekarang)
+                                    Tanggal (kosongkan untuk tanggal sekarang)
                                 </label>
                                 <input
                                     id="tx-date"
@@ -324,16 +421,18 @@ export default function TransactionsPage() {
                                     type="button"
                                     disabled={submitting}
                                     onClick={closeFormModal}
-                                    className="px-4 py-2 rounded-lg border border-slate-400 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                                    className="px-4 py-2 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
                                 >
                                     Batal
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={submitting}
-                                    className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white text-sm font-medium cursor-pointer"
+                                    className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white text-sm font-medium transition-colors cursor-pointer"
                                 >
-                                    {submitting ? "Menyimpan..." : "Simpan"}
+                                    {submitting
+                                        ? "Menyimpan..."
+                                        : "Simpan Transaksi"}
                                 </button>
                             </div>
                         </form>
