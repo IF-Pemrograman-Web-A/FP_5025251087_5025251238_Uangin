@@ -24,17 +24,17 @@ function loadEnv(string $filePath): void
         [$key, $value] = explode('=', $line, 2);
         $key = trim($key);
         $value = trim($value);
-        
+
         // hapus tanda kutip kalau ada
         if (
             strlen($value) >= 2 &&
             (($value[0] === '"' && $value[-1] === '"') ||
-            ($value[0] === "'" && $value[-1] === "'")
-        )) {
+            ($value[0] === "'" && $value[-1] === "'"))
+        ) {
             $value = substr($value, 1, -1);
         }
-        
-        if ($key !== null && $value !== null) {
+
+        if ($key !== '') {
             $_ENV[$key] = $value;
             putenv("$key=$value");
         }
@@ -49,24 +49,30 @@ function env(string $key, ?string $default = null): ?string
 
 loadEnv(dirname(__DIR__) . '/.env');
 
-
-// header CORS
-if (PHP_SAPI !== 'cli'){
+// Header CORS
+if (PHP_SAPI !== 'cli') {
     $frontendUrl = rtrim(env('FRONTEND_URL', 'http://localhost:5173'), '/');
+    $allowedOrigins = ['http://localhost:5173', $frontendUrl];
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 
-    header('Access-Control-Allow-Origin: ' . $frontendUrl);
+    if (in_array($origin, $allowedOrigins, true)) {
+        header('Access-Control-Allow-Origin: ' . $origin);
+    } else {
+        header('Access-Control-Allow-Origin: ' . $frontendUrl);
+    }
+
     header('Access-Control-Allow-Credentials: true');
     header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
     header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
     header('Content-Type: application/json; charset=utf-8');
-    
+
     if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
         http_response_code(204);
         exit;
     }
 }
 
-// helper jsonResponses
+// Helper jsonResponse
 function jsonResponse(
     bool $success,
     string $message = '',
@@ -100,16 +106,15 @@ function getJsonInput(): array
         return [];
     }
 
-    $devoded = json_decode($raw, true);
-    if (json_last_error() !== JSON_ERROR_NONE || !is_array($devoded)) {
+    $decoded = json_decode($raw, true);
+    if (json_last_error() !== JSON_ERROR_NONE || !is_array($decoded)) {
         jsonResponse(false, 'Format JSON invalid', null, 400);
     }
 
-    return $devoded;
+    return $decoded;
 }
 
-
-// koneksi PDO
+// Koneksi PDO
 $dbHost = env('DB_HOST', '127.0.0.1');
 $dbPort = env('DB_PORT', '3306');
 $dbName = env('DB_NAME', 'financial_tracker');
@@ -126,7 +131,7 @@ try {
     ]);
 } catch (PDOException $e) {
     $isDev = env('APP_ENV', 'production') === 'development';
-    $msg  = $isDev
+    $msg   = $isDev
         ? 'Koneksi database gagal: ' . $e->getMessage()
         : 'Terjadi kesalahan pada server database';
     jsonResponse(false, $msg, null, 500);

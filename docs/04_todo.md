@@ -76,10 +76,10 @@ Kerjakan fase ini setelah semua fitur wajib (R1–R6) berjalan tanpa bug di loka
 
 ### Bersama (A2 — Accessibility & Sinkronisasi Dokumen)
 
-* [ ] Pastikan semua fitur bisa dioperasikan lewat keyboard (`Tab`, `Enter`, `Esc` pada modal)
-* [ ] Lengkapi `label` form, `alt` gambar/struk, dan cek rasio kontras warna
-* [ ] Jalankan audit **Lighthouse Accessibility** hingga skor **>= 90**
-* [ ] Perbarui `docs/04_design.md` dan `docs/use_cases.md` jika ada perubahan implementasi akhir
+* [x] Pastikan semua fitur bisa dioperasikan lewat keyboard (`Tab`, `Enter`, `Esc` pada modal)
+* [x] Lengkapi `label` form, `alt` gambar/struk, dan cek rasio kontras warna
+* [x] Jalankan audit **Lighthouse Accessibility** hingga skor **>= 90**
+* [x] Perbarui `docs/04_design.md` dan `docs/use_cases.md` jika ada perubahan implementasi akhir
 
 ## Fase 6: Deploy & Uji Akhir (Bersama)
 
