@@ -79,9 +79,7 @@ erDiagram
 
 Semua endpoint menggunakan base URL:
 
-```text
 [https://fp50252510875025251238uangin-production.up.railway.app/api](https://fp50252510875025251238uangin-production.up.railway.app/api)
-```
 
 ### 1. Autentikasi
 
