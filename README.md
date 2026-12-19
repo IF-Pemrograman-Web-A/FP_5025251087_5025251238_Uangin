@@ -195,7 +195,7 @@ Total data received: 824B (approx)
 Average response time: 1105ms [min: 745ms, max: 1534ms, s.d.: 206ms]  
 
 Opsi 2: via Aplikasi Postman
-1. Buka **Postman** → klik **Import** → pilih file `docs/uangin.postman_collection.json`.
+1. Buka **Postman** → klik **Import** → pilih file `docs/postman.json`.
 2. Klik kanan pada koleksi **Uangin API Collection** → pilih **Run collection**.
 3. Klik tombol **Run Uangin API Collection** untuk menjalankan seluruh 12 automated test secara berurutan.  
 ![Postman Result](docs/postman_result.png)
