@@ -6,6 +6,7 @@ import Toast from "../components/Toast";
 import ConfirmModal from "../components/ConfirmModal";
 import {
     Trash2,
+    Pencil,
     Plus,
     X,
     ArrowDownLeft,
@@ -51,23 +52,42 @@ export default function TransactionsPage() {
         refreshTransactions,
         refreshWallets,
     } = useFinance();
-    
+
     const [toast, setToast] = useState(null); //pesan sukses/gagal (gantikan error)
     const [formOpen, setFormOpen] = useState(false); //modal form tampil/tidak
     const [form, setForm] = useState(EMPTY_FORM); //isian form
+    const [editingTx, setEditingTx] = useState(null); //transaksi yg sedang diedit (null = tambah)
     const [submitting, setSubmitting] = useState(false); //lagi kirim data
 
     const [deleteTarget, setDeleteTarget] = useState(null); //transaksi yg mau dihapus
     const [deleting, setDeleting] = useState(false); //lagi proses hapus
 
     function openCreateModal() {
+        setEditingTx(null);
         setForm(EMPTY_FORM);
+        setFormOpen(true);
+    }
+
+    // isi form dengan data transaksi yg dipilih
+    function openEditModal(t) {
+        setEditingTx(t);
+        setForm({
+            wallet_id: String(t.wallet_id),
+            category_id: String(t.category_id),
+            type: t.type,
+            amount: String(Number(t.amount)),
+            transaction_date: t.transaction_date
+                ? t.transaction_date.replace(" ", "T").slice(0, 16)
+                : "",
+            note: t.note || "",
+        });
         setFormOpen(true);
     }
 
     function closeFormModal() {
         if (submitting) return;
         setFormOpen(false);
+        setEditingTx(null);
     }
 
     // ubah satu kolom form, kolom lain tetap
@@ -80,10 +100,19 @@ export default function TransactionsPage() {
         setForm((prev) => ({ ...prev, type: value, category_id: "" }));
     }
 
-    // CREATE: kirim form sebagai FormData
+    // CREATE / UPDATE: kirim form sebagai FormData
     async function handleSubmit(e) {
         e.preventDefault();
         setSubmitting(true);
+
+        if (editingTx && !navigator.onLine) {
+            setToast({
+                type: "error",
+                message: "Edit transaksi membutuhkan koneksi internet",
+            });
+            setSubmitting(false);
+            return;
+        }
 
         //kalau offline, simpan ke IndexedDB
         if(!navigator.onLine){
@@ -117,13 +146,22 @@ export default function TransactionsPage() {
         }
 
         try {
-            await api.post("/transactions.php", body);
+            if (editingTx) {
+                // backend: POST ?id=X dengan _method=PUT (workaround multipart)
+                body.append("_method", "PUT");
+                await api.post(`/transactions.php?id=${editingTx.id}`, body);
+            } else {
+                await api.post("/transactions.php", body);
+            }
             setToast({
                 type: "success",
-                message: "Transaksi berhasil ditambahkan",
+                message: editingTx
+                    ? "Transaksi berhasil diperbarui"
+                    : "Transaksi berhasil ditambahkan",
             });
             await Promise.all([refreshTransactions(), refreshWallets()]);
             setFormOpen(false);
+            setEditingTx(null);
         } catch (err) {
             setToast({
                 type: "error",
@@ -268,6 +306,15 @@ export default function TransactionsPage() {
                                             {isIncome ? "+" : "-"}
                                             {formatRupiah(t.amount)}
                                         </p>
+                                        <div className="flex items-center gap-1">
+                                        <button
+                                            type="button"
+                                            onClick={() => openEditModal(t)}
+                                            aria-label={`Edit transaksi ${t.category_name}`}
+                                            className="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-colors cursor-pointer"
+                                        >
+                                            <Pencil size={16} />
+                                        </button>
                                         <button
                                             type="button"
                                             onClick={() => setDeleteTarget(t)}
@@ -276,6 +323,7 @@ export default function TransactionsPage() {
                                         >
                                             <Trash2 size={16} />
                                         </button>
+                                        </div>
                                     </div>
                                 </li>
                             );
@@ -297,7 +345,7 @@ export default function TransactionsPage() {
                     >
                         <div className="flex items-center justify-between mb-4">
                             <h2 className="text-lg font-semibold text-slate-900">
-                                Tambah Transaksi
+                                {editingTx ? "Edit Transaksi" : "Tambah Transaksi"}
                             </h2>
                             <button
                                 type="button"
@@ -454,6 +502,8 @@ export default function TransactionsPage() {
                                 >
                                     {submitting
                                         ? "Menyimpan..."
+                                        : editingTx
+                                        ? "Simpan Perubahan"
                                         : "Simpan Transaksi"}
                                 </button>
                             </div>
