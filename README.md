@@ -1,7 +1,7 @@
 # Uangin — Personal Finance Tracker
 
 **Uangin** adalah aplikasi web (PWA) pencatatan keuangan pribadi untuk mengelola dompet, kategori kustom, dan transaksi harian secara real-time maupun offline.
-
+![Prototype Image](docs/Prototype.png)
 - **Live Demo (Frontend):** https://fp-5025251087-5025251238-uangin.vercel.app
 - **API Base URL (Backend):** https://fp50252510875025251238uangin-production.up.railway.app/api
 
