@@ -4,9 +4,9 @@
 ![Prototype Image](docs/Prototype.png)
 - **Live Demo (Frontend):** https://fp-5025251087-5025251238-uangin.vercel.app
 - **API Base URL (Backend):** https://fp50252510875025251238uangin-production.up.railway.app/api
-- **Video Demo Project URL:** https://youtu.be/zDkudiZULKQ
-
+- **Video Demo Project URL:** https://youtu.be/zDkudiZULKQ  
 Laporan lengkap dapat diakses [di sini](docs/Laporan%20Final%20Project.pdf).
+
 ---
 
 ## Deskripsi & Fitur Utama
